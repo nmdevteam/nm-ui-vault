@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import SpecimenCard from './components/SpecimenCard.jsx';
 import InspectorModal from './components/InspectorModal.jsx';
+import ShadcnExplorer from './components/ShadcnExplorer.jsx';
 import { CATEGORIES, COMPONENTS } from './data/catalog.js';
 
 const HERO_DEMOS = [
@@ -20,6 +21,8 @@ export default function App() {
     }
   });
   const [activeCat, setActiveCat] = useState('all');
+  const [libraryMode, setLibraryMode] = useState('interactive');
+  const [shadcnCount, setShadcnCount] = useState(61);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
   const [heroDemoId, setHeroDemoId] = useState(HERO_DEMOS[0]);
@@ -119,7 +122,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         onFocusSearch={() => searchRef.current?.focus()}
-        totalCount={COMPONENTS.length}
+        totalCount={COMPONENTS.length + shadcnCount}
       />
 
       <main id="main-content">
@@ -134,10 +137,10 @@ export default function App() {
               <span className="hero-gradient">live preview &amp; AI prompts.</span>
             </h1>
             <p className="hero-copy">
-              Browse {COMPONENTS.length} folder-organized React animations, interactive cards,
-              backgrounds, navigation kits, and page templates. Preview live, copy exact single-file
-              JSX source code, or grab the tailored AI prompt in one click — completely free to
-              clone, customize, and share.
+              Browse {COMPONENTS.length} live-animated original React components plus{' '}
+              {shadcnCount} official MIT <code>shadcn/ui</code> TSX components —{' '}
+              <strong>{COMPONENTS.length + shadcnCount} total</strong> with exact source code,
+              CLI install commands, and AI build prompts.
             </p>
             <div className="hero-cta-row">
               <a href="#vault" className="btn-primary">
@@ -195,7 +198,36 @@ export default function App() {
           </div>
         </section>
 
-        <section id="vault" className="explorer" aria-label="Component vault explorer">
+        <div id="vault" className="mode-switch-bar" role="tablist" aria-label="Library collection">
+          <div className="mode-tabs">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={libraryMode === 'interactive'}
+              className={`mode-tab ${libraryMode === 'interactive' ? 'is-active' : ''}`}
+              onClick={() => setLibraryMode('interactive')}
+            >
+              <i className="bx bx-play-circle" aria-hidden="true" />
+              Interactive Lab ({COMPONENTS.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={libraryMode === 'shadcn'}
+              className={`mode-tab ${libraryMode === 'shadcn' ? 'is-active' : ''}`}
+              onClick={() => setLibraryMode('shadcn')}
+            >
+              <i className="bx bx-cube" aria-hidden="true" />
+              shadcn/ui Official MIT ({shadcnCount})
+            </button>
+          </div>
+          <span className="result-meta">
+            All {COMPONENTS.length + shadcnCount} components are pure MIT open source
+          </span>
+        </div>
+
+        {libraryMode === 'interactive' ? (
+        <section className="explorer" aria-label="Component vault explorer">
           <aside className="sidebar" aria-label="Component categories">
             <p className="sidebar-title">Repository Folders</p>
             <div className="cat-list">
@@ -267,6 +299,9 @@ export default function App() {
             )}
           </div>
         </section>
+        ) : (
+          <ShadcnExplorer onCopy={handleCopy} onLoadedCount={setShadcnCount} />
+        )}
 
         <section className="info-section" aria-label="Folder structure and resources">
           <div className="info-card">
@@ -285,6 +320,7 @@ export default function App() {
 ├── buttons-ui/         (4 files)
 ├── navigation-layout/  (3 files)
 ├── page-templates/     (3 files)
+├── shadcn-ui/          (61 official MIT TSX + LICENSE.md)
 └── index.js            (barrel export)`}
             </pre>
           </div>
@@ -294,9 +330,18 @@ export default function App() {
               <i className="bx bx-link-external" aria-hidden="true" /> License &amp; External Resources
             </h2>
             <p>
-              Every component in <strong>NM UI Vault</strong> is authored fresh by{' '}
-              <strong>nmdevteam</strong> and released under the pure <strong>MIT License</strong> —
-              free for personal apps, client work, sharing, and redistribution.
+              Original components in <strong>NM UI Vault</strong> are authored by{' '}
+              <strong>nmdevteam</strong> (MIT), and the <code>src/library/shadcn-ui/</code>{' '}
+              collection mirrors official MIT-licensed{' '}
+              <a
+                href="https://ui.shadcn.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'var(--accent-2)', fontWeight: 600 }}
+              >
+                shadcn/ui
+              </a>{' '}
+              components with its original <code>LICENSE.md</code> notice preserved.
             </p>
             <p>
               Looking for even more inspiration? Visit the official{' '}

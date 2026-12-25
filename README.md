@@ -8,7 +8,7 @@
 
 ## Features
 
-- **22 Original Single-File React Components & Page Templates** — zero heavy animation dependencies
+- **83 Pure MIT-Licensed React Components** — 22 live-animated original components + 61 official `shadcn/ui` TSX components (with preserved `LICENSE.md`)
 - **Live Interactive Preview** for every item in a responsive showcase
 - **Exact Source Code Copy** — powered directly by Vite `?raw` imports so copied code always matches the live preview
 - **One-Click AI Build Prompts** — paste into your AI coding assistant to regenerate or customize any component
@@ -33,6 +33,7 @@ src/
 │   ├── buttons-ui/           # MagneticActionButton, ShimmerPillButton, KineticToggleSwitch, CommandBadgeGroup
 │   ├── navigation-layout/    # FloatingDockNav, GlassTabBar, ScrollProgressRail
 │   ├── page-templates/       # SaasHeroSection, PricingTierMatrix, LaunchWaitlistPage
+│   ├── shadcn-ui/            # 61 official MIT shadcn/ui TSX files + LICENSE.md
 │   └── index.js              # Barrel export
 ├── styles/
 │   └── theme.css
