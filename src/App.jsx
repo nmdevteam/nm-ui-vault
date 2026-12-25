@@ -3,6 +3,7 @@ import Navbar from './components/Navbar.jsx';
 import SpecimenCard from './components/SpecimenCard.jsx';
 import InspectorModal from './components/InspectorModal.jsx';
 import ShadcnExplorer from './components/ShadcnExplorer.jsx';
+import ShadcnBlocksExplorer from './components/ShadcnBlocksExplorer.jsx';
 import { CATEGORIES, COMPONENTS } from './data/catalog.js';
 
 const HERO_DEMOS = [
@@ -23,6 +24,7 @@ export default function App() {
   const [activeCat, setActiveCat] = useState('all');
   const [libraryMode, setLibraryMode] = useState('interactive');
   const [shadcnCount, setShadcnCount] = useState(61);
+  const [blocksCount, setBlocksCount] = useState(97);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
   const [heroDemoId, setHeroDemoId] = useState(HERO_DEMOS[0]);
@@ -122,7 +124,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         onFocusSearch={() => searchRef.current?.focus()}
-        totalCount={COMPONENTS.length + shadcnCount}
+        totalCount={COMPONENTS.length + shadcnCount + blocksCount}
       />
 
       <main id="main-content">
@@ -137,10 +139,11 @@ export default function App() {
               <span className="hero-gradient">live preview &amp; AI prompts.</span>
             </h1>
             <p className="hero-copy">
-              Browse {COMPONENTS.length} live-animated original React components plus{' '}
-              {shadcnCount} official MIT <code>shadcn/ui</code> TSX components —{' '}
-              <strong>{COMPONENTS.length + shadcnCount} total</strong> with exact source code,
-              CLI install commands, and AI build prompts.
+              Browse {COMPONENTS.length} live-animated original React components,{' '}
+              {shadcnCount} official MIT <code>shadcn/ui</code> primitives, and{' '}
+              {blocksCount} full page blocks (dashboards, sidebars, login/signup, charts) —{' '}
+              <strong>{COMPONENTS.length + shadcnCount + blocksCount} total</strong> with exact
+              source code, CLI install commands, and AI build prompts.
             </p>
             <div className="hero-cta-row">
               <a href="#vault" className="btn-primary">
@@ -218,11 +221,21 @@ export default function App() {
               onClick={() => setLibraryMode('shadcn')}
             >
               <i className="bx bx-cube" aria-hidden="true" />
-              shadcn/ui Official MIT ({shadcnCount})
+              shadcn/ui UI ({shadcnCount})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={libraryMode === 'blocks'}
+              className={`mode-tab ${libraryMode === 'blocks' ? 'is-active' : ''}`}
+              onClick={() => setLibraryMode('blocks')}
+            >
+              <i className="bx bx-layout" aria-hidden="true" />
+              shadcn Blocks ({blocksCount})
             </button>
           </div>
           <span className="result-meta">
-            All {COMPONENTS.length + shadcnCount} components are pure MIT open source
+            All {COMPONENTS.length + shadcnCount + blocksCount} items are pure MIT open source
           </span>
         </div>
 
@@ -299,8 +312,10 @@ export default function App() {
             )}
           </div>
         </section>
-        ) : (
+        ) : libraryMode === 'shadcn' ? (
           <ShadcnExplorer onCopy={handleCopy} onLoadedCount={setShadcnCount} />
+        ) : (
+          <ShadcnBlocksExplorer onCopy={handleCopy} onLoadedCount={setBlocksCount} />
         )}
 
         <section className="info-section" aria-label="Folder structure and resources">
@@ -321,6 +336,7 @@ export default function App() {
 ├── navigation-layout/  (3 files)
 ├── page-templates/     (3 files)
 ├── shadcn-ui/          (61 official MIT TSX + LICENSE.md)
+├── shadcn-blocks/      (97 dashboards, sidebars, auth, charts)
 └── index.js            (barrel export)`}
             </pre>
           </div>

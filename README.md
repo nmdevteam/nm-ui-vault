@@ -8,7 +8,7 @@
 
 ## Features
 
-- **83 Pure MIT-Licensed React Components** — 22 live-animated original components + 61 official `shadcn/ui` TSX components (with preserved `LICENSE.md`)
+- **180 Pure MIT-Licensed React Components & Blocks** — 22 live-animated original components + 61 official `shadcn/ui` TSX primitives + 97 official `shadcn/ui` blocks (dashboards, sidebars, auth pages, charts)
 - **Live Interactive Preview** for every item in a responsive showcase
 - **Exact Source Code Copy** — powered directly by Vite `?raw` imports so copied code always matches the live preview
 - **One-Click AI Build Prompts** — paste into your AI coding assistant to regenerate or customize any component
@@ -34,6 +34,7 @@ src/
 │   ├── navigation-layout/    # FloatingDockNav, GlassTabBar, ScrollProgressRail
 │   ├── page-templates/       # SaasHeroSection, PricingTierMatrix, LaunchWaitlistPage
 │   ├── shadcn-ui/            # 61 official MIT shadcn/ui TSX files + LICENSE.md
+│   ├── shadcn-blocks/        # 97 official MIT blocks (dashboards, sidebars, auth, charts)
 │   └── index.js              # Barrel export
 ├── styles/
 │   └── theme.css

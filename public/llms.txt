@@ -16,6 +16,7 @@
 - `src/library/navigation-layout/` — FloatingDockNav, GlassTabBar, ScrollProgressRail
 - `src/library/page-templates/` — SaasHeroSection, PricingTierMatrix, LaunchWaitlistPage
 - `src/library/shadcn-ui/` — 61 official MIT-licensed shadcn/ui TSX components with preserved `LICENSE.md`
+- `src/library/shadcn-blocks/` — 97 official MIT-licensed shadcn/ui blocks (dashboard-01, sidebar-01..16, login-01..05, signup-01..05, 70 chart blocks)
 
 ## Usage
 Every component file is self-contained with its own scoped `<style>` rules and accessible reduced-motion handling. Copy any `.jsx` file directly into a React, Vite, or Next.js project.
