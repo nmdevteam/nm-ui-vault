@@ -1,0 +1,20 @@
+# NM UI Vault
+
+> Free, MIT-licensed open-source React UI component, animation, page template, and AI prompt library created by nmdevteam.
+
+## Overview
+- License: Pure MIT License (free to use, copy, modify, and redistribute)
+- Live Showcase: https://nmdevteam.github.io/nm-ui-vault/
+- Repository: https://github.com/nmdevteam/nm-ui-vault
+- Tech Stack: React 19, Vite, zero heavy animation dependencies, pure CSS + Canvas/SVG
+
+## Folder Structure
+- `src/library/text-animations/` — SplitRevealText, ScrambleCipherText, GradientWaveText, TypewriterLoopText
+- `src/library/backgrounds/` — AuroraMeshBg, ConstellationCanvasBg, PerspectiveGridBg, OrbitalRingsBg
+- `src/library/cards-effects/` — TiltPrismCard, SpotlightBentoCard, FlipGlassCard, MetricPulseCard
+- `src/library/buttons-ui/` — MagneticActionButton, ShimmerPillButton, KineticToggleSwitch, CommandBadgeGroup
+- `src/library/navigation-layout/` — FloatingDockNav, GlassTabBar, ScrollProgressRail
+- `src/library/page-templates/` — SaasHeroSection, PricingTierMatrix, LaunchWaitlistPage
+
+## Usage
+Every component file is self-contained with its own scoped `<style>` rules and accessible reduced-motion handling. Copy any `.jsx` file directly into a React, Vite, or Next.js project.

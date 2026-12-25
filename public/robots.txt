@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nmdevteam.github.io/nm-ui-vault/sitemap.xml
