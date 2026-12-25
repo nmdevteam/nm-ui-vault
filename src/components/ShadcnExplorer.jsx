@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import ShadcnModal from './ShadcnModal.jsx';
+import ShadcnUiPreview from './ShadcnUiPreview.jsx';
 
 const GROUPS = [
   { id: 'all', label: 'All Components', icon: 'bx-grid-alt' },
@@ -131,6 +132,10 @@ export default function ShadcnExplorer({ onCopy, onLoadedCount }) {
                       <i className="bx bx-file" aria-hidden="true" /> shadcn-ui/{item.file}
                     </span>
                     <span>{item.lines}L</span>
+                  </div>
+
+                  <div className="specimen-stage specimen-stage-xs">
+                    <ShadcnUiPreview item={item} />
                   </div>
 
                   <div className="specimen-body">

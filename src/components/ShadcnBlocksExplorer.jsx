@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import BlockPreview from './BlockPreview.jsx';
 
 const GROUPS = [
   { id: 'all', label: 'All Blocks', icon: 'bx-grid-alt' },
@@ -9,11 +10,11 @@ const GROUPS = [
 ];
 
 function BlockModal({ item, onClose, onCopy }) {
-  const [tab, setTab] = useState('code');
+  const [tab, setTab] = useState('preview');
   const [fileIdx, setFileIdx] = useState(0);
 
   useEffect(() => {
-    setTab('code');
+    setTab('preview');
     setFileIdx(0);
   }, [item?.id]);
 
@@ -73,6 +74,7 @@ function BlockModal({ item, onClose, onCopy }) {
         <div className="modal-toolbar">
           <div className="tab-group" role="tablist" aria-label="Block inspector tabs">
             {[
+              { id: 'preview', label: 'Preview', icon: 'bx-play-circle' },
               { id: 'code', label: 'Source Files', icon: 'bx-code-alt' },
               { id: 'cli', label: 'Install & Deps', icon: 'bx-terminal' },
               { id: 'prompt', label: 'AI Prompt', icon: 'bxs-magic-wand' }
@@ -100,6 +102,12 @@ function BlockModal({ item, onClose, onCopy }) {
         </div>
 
         <div className="modal-body">
+          {tab === 'preview' && (
+            <div className="workbench-stage bg-dark">
+              <BlockPreview item={item} compact={false} />
+            </div>
+          )}
+
           {tab === 'code' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {item.files.length > 1 && (
@@ -321,6 +329,10 @@ export default function ShadcnBlocksExplorer({ onCopy, onLoadedCount }) {
                       <i className="bx bx-folder" aria-hidden="true" /> shadcn-blocks/{item.name}/
                     </span>
                     <span>{item.fileCount}F</span>
+                  </div>
+
+                  <div className="specimen-stage specimen-stage-sm">
+                    <BlockPreview item={item} compact />
                   </div>
 
                   <div className="specimen-body">

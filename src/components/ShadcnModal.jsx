@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import ShadcnUiPreview from './ShadcnUiPreview.jsx';
 
 export default function ShadcnModal({ item, onClose, onCopy }) {
-  const [tab, setTab] = useState('code');
+  const [tab, setTab] = useState('preview');
 
   useEffect(() => {
-    setTab('code');
+    setTab('preview');
   }, [item?.id]);
 
   useEffect(() => {
@@ -66,6 +67,7 @@ export default function ShadcnModal({ item, onClose, onCopy }) {
         <div className="modal-toolbar">
           <div className="tab-group" role="tablist" aria-label="shadcn inspector tabs">
             {[
+              { id: 'preview', label: 'Preview', icon: 'bx-play-circle' },
               { id: 'code', label: 'TSX Source', icon: 'bx-code-alt' },
               { id: 'cli', label: 'Install & Deps', icon: 'bx-terminal' },
               { id: 'prompt', label: 'AI Prompt', icon: 'bxs-magic-wand' }
@@ -94,6 +96,12 @@ export default function ShadcnModal({ item, onClose, onCopy }) {
         </div>
 
         <div className="modal-body">
+          {tab === 'preview' && (
+            <div className="workbench-stage bg-dark">
+              <ShadcnUiPreview item={item} />
+            </div>
+          )}
+
           {tab === 'code' && (
             <pre className="code-box">
               <code>{item.code}</code>
